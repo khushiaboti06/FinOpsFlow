@@ -1,0 +1,4 @@
+Duplicate Check Type,Duplicate Count,Share of Rows (%)
+Exact full-row duplicates (all 44 columns),0,0.0
+Content duplicates (all columns except Id),24,0.24
+Core billing key duplicates (11 key attributes),27,0.27

@@ -1,0 +1,45 @@
+Column Name,Data Type,Non-Null Count,Null Count,Unique Values,Sample Value
+AvailabilityZone,object,1096,8904,107,us-west-2b
+BilledCost,float64,10000,0,3819,0.0
+BillingAccountId,object,10000,0,3,1234567890123
+BillingAccountName,object,9932,68,1,SunBird
+BillingCurrency,object,10000,0,1,USD
+BillingPeriodEnd,object,10000,0,2,2024-10-01 00:00:00
+BillingPeriodStart,object,10000,0,2,2024-09-01 00:00:00
+ChargeCategory,object,10000,0,4,Usage
+ChargeClass,float64,0,10000,0,
+ChargeDescription,object,10000,0,738,$0.00 for 480 Mbps per m5.large instance-hour (or partial hour)
+ChargeFrequency,object,10000,0,3,Usage-Based
+ChargePeriodEnd,object,10000,0,720,2024-09-09 06:00:00
+ChargePeriodStart,object,10000,0,721,2024-09-09 05:00:00
+CommitmentDiscountCategory,object,29,9971,2,Spend
+CommitmentDiscountId,object,29,9971,5,arn:aws:savingsplans::365499461711:savingsplan/37985e61-4fcb-4023-9dd7-e524c80342a2
+CommitmentDiscountName,object,3,9997,3,VM_WUS_DS3_Upfront
+CommitmentDiscountStatus,object,29,9971,1,Used
+CommitmentDiscountType,object,29,9971,2,Savings Plan
+ConsumedQuantity,float64,9964,36,5444,1.0
+ConsumedUnit,object,9964,36,50,Hours
+ContractedCost,float64,9932,68,244,0.0
+ContractedUnitPrice,float64,9928,72,73,0.0
+EffectiveCost,float64,10000,0,256,0.0
+InvoiceIssuerName,object,10000,0,5,"Amazon Web Services, Inc."
+ListCost,float64,9999,1,3812,0.0
+ListUnitPrice,float64,9988,12,266,0.0
+PricingCategory,object,9932,68,4,Standard
+PricingQuantity,float64,9996,4,5441,1.0
+PricingUnit,object,9996,4,50,Hours
+ProviderName,object,10000,0,3,AWS
+PublisherName,object,9997,3,5,"Amazon Web Services, Inc."
+RegionId,object,9928,72,39,us-west-2
+RegionName,object,9960,40,52,US West (Oregon)
+ResourceId,object,9132,868,6252,i-01287f21l1al9041l
+ResourceName,object,491,9509,227,9c0b9dd593d3445c8d38de33
+ResourceType,object,1957,8043,34,bucket
+ServiceCategory,object,9999,1,15,Storage
+Id,int64,10000,0,10000,2080
+ServiceName,object,10000,0,63,Amazon Elastic Compute Cloud
+SkuId,object,9996,4,865,CV5S3QJ2UJAGVWG7
+SkuPriceId,object,9896,104,861,CV5S3QJ2UJAGVWG7.JRTCKXETXF.6YS6EN2CT7
+SubAccountId,object,10000,0,93,69918885631
+SubAccountName,object,10000,0,85,Odyssey Horizon
+Tags,object,6779,3221,1828,"{""application"": ""EvolveVaultCentral"", ""environment"": ""dev"", ""business_unit"": ""ChicagoIT""}"
