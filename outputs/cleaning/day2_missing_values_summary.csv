@@ -1,0 +1,45 @@
+Column Name,Data Type,Missing Category,Before Missing Count,Before Missing (%),After Missing Count,After Missing (%),Cells Treated or Removed,Status,Treatment Action,Treatment Reason
+ChargeClass,float64,100% Empty Schema Column,10000,100.0,,,10000,Dropped (100% Null),Drop column,"Zero populated values across all 10,000 rows; carries no analytical information."
+CommitmentDiscountName,object,Conditional / Domain-Expected Sparsity,9997,99.97,9997,99.97,0,Retained NaN,Keep as NaN,Identifier/name only exists for named commitment plans (omitted on AWS Savings Plans and non-committed usage).
+CommitmentDiscountCategory,object,Conditional / Domain-Expected Sparsity,9971,99.71,0,0.0,9971,Resolved,Fill with 'Not Applicable',Null only when charge is not covered by a commitment discount; explicit label prevents groupby drops.
+CommitmentDiscountId,object,Conditional / Domain-Expected Sparsity,9971,99.71,9971,99.71,0,Retained NaN,Keep as NaN,"Commitment ID must not be fabricated for non-committed usage (9,971 rows)."
+CommitmentDiscountStatus,object,Conditional / Domain-Expected Sparsity,9971,99.71,0,0.0,9971,Resolved,Fill with 'Not Applicable',Null only when charge is not covered by a commitment discount; explicit label prevents groupby drops.
+CommitmentDiscountType,object,Conditional / Domain-Expected Sparsity,9971,99.71,0,0.0,9971,Resolved,Fill with 'Not Applicable',Null only when charge is not covered by a commitment discount; explicit label prevents groupby drops.
+ResourceName,object,Provider-Specific Metadata Sparsity,9509,95.09,9509,95.09,0,Retained NaN,Keep as NaN,Omitted by AWS and Oracle in this export; ResourceId is retained where available rather than inventing names.
+AvailabilityZone,object,Conditional / Domain-Expected Sparsity,8904,89.04,8904,89.04,0,Retained NaN,Keep as NaN,Only applicable to zonal cloud resources; regional and global services have no availability zone.
+ResourceType,object,Provider-Specific Metadata Sparsity,8043,80.43,0,0.0,8043,Resolved,Fill with 'Unspecified',"Omitted in 8,043 AWS rows; safe categorical label preserves rows in resource-type breakdowns."
+Tags,object,Tagging Metadata Sparsity,3221,32.21,0,0.0,3221,Resolved,Fill with '{}',All non-null Tags are JSON strings; '{}' represents an untagged resource cleanly for JSON parsing.
+ResourceId,object,Conditional / Service-Level Sparsity,868,8.68,868,8.68,0,Retained NaN,Keep as NaN,"Account-level, serverless, monitoring, and credit rows lack a single discrete resource ID; never fabricate IDs."
+SkuPriceId,object,Catalog / Non-Usage Gap,104,1.04,104,1.04,0,Retained NaN,Keep as NaN,Provider SKU price IDs are omitted on Oracle records and AWS Credit/Tax lines; cannot be inferred.
+ContractedUnitPrice,float64,Numeric Pricing / Tax Gap,72,0.72,72,0.72,0,Retained NaN,Keep as NaN,Missing on 68 Oracle rows and 4 AWS Tax rows; imputing 0 would falsify contracted unit rates.
+RegionId,object,Geographic Metadata Gap,72,0.72,72,0.72,0,Retained NaN,Keep as NaN,Omitted on 68 Oracle rows (where RegionName exists) and 4 AWS Tax rows; region IDs should not be guessed.
+BillingAccountName,object,Provider-Specific Metadata Gap,68,0.68,0,0.0,68,Resolved,Fill with 'Unknown',Omitted in all 68 Oracle rows while BillingAccountId (20209880) is present; avoids inventing a display name.
+ContractedCost,float64,Numeric Billing Amount Gap,68,0.68,68,0.68,0,Retained NaN,Keep as NaN,Missing on 68 Oracle rows; never replace missing billing amounts with 0 without justification.
+PricingCategory,object,Provider-Specific Metadata Gap,68,0.68,0,0.0,68,Resolved,Fill with 'Unknown',Omitted in all 68 Oracle rows; safe categorical label avoids dropping Oracle rows in pricing grouping.
+RegionName,object,Geographic Metadata Gap,40,0.4,0,0.0,40,Resolved,Fill 'Global' (RegionId=='global') / 'Not Applicable' (Tax),36 missing rows have RegionId='global' (Route 53); remaining 4 are non-regional AWS Tax charges.
+ConsumedQuantity,float64,Non-Quantity Charge Gap,36,0.36,36,0.36,0,Retained NaN,Keep as NaN,Missing on 32 One-Time Credits and 4 Tax rows; imputing 0 would distort usage-unit economics.
+ConsumedUnit,object,Paired Usage Unit Gap,36,0.36,36,0.36,0,Retained NaN,Keep as NaN,Paired directly with ConsumedQuantity; null on Credit and Tax rows with no physical consumption unit.
+ListUnitPrice,float64,Numeric Pricing Gap,12,0.12,12,0.12,0,Retained NaN,Keep as NaN,Missing on 11 AWS Credit/Tax/Dynamic rows and 1 Oracle usage row; setting to 0 would distort list-price benchmarks.
+PricingQuantity,float64,Non-Usage Charge Gap,4,0.04,4,0.04,0,Retained NaN,Keep as NaN,Missing on 4 AWS Tax rows; tax lines have no unit pricing quantity.
+PricingUnit,object,Paired Pricing Unit Gap,4,0.04,4,0.04,0,Retained NaN,Keep as NaN,Paired directly with PricingQuantity on the 4 AWS Tax rows.
+SkuId,object,Non-Usage Charge Gap,4,0.04,4,0.04,0,Retained NaN,Keep as NaN,Missing solely on 4 AWS Tax rows where no product SKU applies.
+PublisherName,object,Provider-Specific Metadata Gap,3,0.03,0,0.0,3,Resolved,Fill with 'Unknown',Missing in 3 Microsoft reservation rows; safe label preserves rows without assuming third-party vs first-party publisher.
+ListCost,float64,Numeric Billing Amount Gap,1,0.01,1,0.01,0,Retained NaN,Keep as NaN,Missing on 1 Oracle ORALB usage row (BilledCost=0.0213); replacing with 0 would falsely indicate zero list cost.
+ServiceCategory,object,Minor Catalog Metadata Gap,1,0.01,0,0.0,1,Resolved,Fill with 'Unknown',Missing in 1 Oracle ODSP usage row; keeps originally missing distinct from provider-labeled 'Other'/'Others'.
+BilledCost,float64,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+BillingAccountId,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+BillingCurrency,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+BillingPeriodEnd,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+BillingPeriodStart,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+ChargeCategory,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+ChargeDescription,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+ChargeFrequency,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+ChargePeriodEnd,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+ChargePeriodStart,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+EffectiveCost,float64,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+Id,int64,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+InvoiceIssuerName,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+ProviderName,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+ServiceName,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+SubAccountId,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
+SubAccountName,object,Complete Column (0 Missing),0,0.0,0,0.0,0,Complete,No action needed,"Already 100% populated across all 10,000 records."
