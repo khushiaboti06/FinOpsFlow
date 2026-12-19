@@ -1,0 +1,11 @@
+Validation ID,Artifact / Target,Check Performed,Status,Exception Count,Explanation
+EXP-01,data/processed/focus_cleaned.csv,Export CSV & verify file creation and size,PASS,0,"Exported successfully (6,902,128 bytes / 6.5824 MB)."
+EXP-02,data/processed/focus_cleaned.parquet,Export Parquet via PyArrow & verify file creation and size,PASS,0,"Exported successfully (765,775 bytes / 0.7303 MB; 9.01x smaller than CSV)."
+EXP-03,CSV & Parquet Read-Back,"Dimensions equal (10,000, 43) and exact column names/order preserved",PASS,0,"Both CSV and Parquet restore exactly 10,000 rows and 43 columns in identical order."
+EXP-04,CSV & Parquet Read-Back,"Primary Id column has 0 nulls and 10,000 unique string values",PASS,0,Id uniqueness and string type preserved in Parquet natively and in CSV with dtype='string' (note: untyped CSV read infers Id as int64).
+EXP-05,CSV & Parquet Read-Back,"Missing-value counts match df_cleaned across all 43 columns (39,662 total)",PASS,0,0 column missing-count differences in either CSV or Parquet; financial NaNs remain NaN.
+EXP-06,CSV & Parquet Read-Back,"Financial totals (BilledCost, EffectiveCost, ContractedCost, ListCost) & 198 negative rows preserved",PASS,0,"All 4 financial totals match df_cleaned with 0.0 difference (exact float64 parity), and all 198 negative rows remain intact."
+EXP-07,CSV & Parquet Read-Back,"UTC datetime parsing & schema fidelity (4 datetime64[ns, UTC], 8 float64, 31 string)",PASS,0,"Parquet preserves all 43 dtypes natively; CSV requires parse_dates + dtype map on read because CSV is untyped text (default read yields 34 object, 8 float64, 1 int64)."
+EXP-08,CSV & Parquet Read-Back,"Tags JSON validity across all 10,000 rows",PASS,0,"All 10,000 Tags values in both CSV and Parquet parse cleanly as JSON dictionary objects."
+EXP-09,CSV & Parquet Read-Back,Exact DataFrame equality vs df_cleaned (.equals()),PASS,0,df_cleaned.equals(df_parquet_read)=True; df_cleaned.equals(df_csv_read)=True (schema-aware CSV read).
+EXP-10,DuckDB Parquet Query Check,Run basic SQL aggregation on data/processed/focus_cleaned.parquet if DuckDB is installed,SKIPPED,0,DuckDB is not installed in the current Python environment; skipped without installing extra packages (PyArrow verified Parquet read-back).
